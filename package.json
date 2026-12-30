@@ -50,6 +50,7 @@
     "seed": "node --env-file-if-exists=.env.local scripts/seed-corpus.ts",
     "icons": "node scripts/generate-icons.js",
     "check:health": "node scripts/check-health.ts",
-    "check:supabase-audit": "node scripts/check-supabase-audit.ts"
+    "check:supabase-audit": "node scripts/check-supabase-audit.ts",
+    "reindex:estrangeiros": "node --env-file-if-exists=.env.local scripts/reindexar-estrangeiros-1020.ts"
   }
 }
