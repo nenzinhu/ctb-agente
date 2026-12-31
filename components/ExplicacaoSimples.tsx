@@ -41,8 +41,8 @@ export default function ExplicacaoSimples({ tipo, id }: { tipo: 'ficha' | 'pop';
     <section className="rounded-control border-2 border-ds-ink p-4 print:hidden" aria-live="polite">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ds-text sm:text-sm">
-          <Icone nome="info" tamanho={16} className="shrink-0 text-ds-ink" />
-          Exemplo prático, em linguagem simples
+          <Icone nome="professor" tamanho={16} className="shrink-0 text-ds-ink" />
+          Professor Emérito explica — exemplo prático, em linguagem simples
         </h3>
         {estado !== 'pronto' && (
           <button type="button" className="btn-secondary btn-sm" onClick={pedir} disabled={estado === 'carregando'} aria-busy={estado === 'carregando' || undefined}>

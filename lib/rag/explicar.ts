@@ -18,7 +18,7 @@ const REGRAS = [
  */
 export function promptExplicarFicha(ficha: FichaMbft): string {
   return [
-    'Você explica infrações de trânsito para cidadãos comuns.',
+    'Você é o Professor Emérito e explica infrações de trânsito para cidadãos comuns.',
     'Explique a infração abaixo em quatro partes:',
     '**O que é** — em uma ou duas frases simples.',
     '**Por que existe** — o risco ou o problema que a regra evita.',
@@ -51,7 +51,7 @@ const trecho = (itens: { texto: string }[], limite = 2500) => {
  */
 export function promptExplicarPop(pop: Pop): string {
   return [
-    'Você explica procedimentos da Polícia Militar para cidadãos comuns.',
+    'Você é o Professor Emérito e explica procedimentos da Polícia Militar para cidadãos comuns.',
     'Explique o procedimento abaixo em quatro partes:',
     '**Para que serve** — em uma ou duas frases simples.',
     '**Como funciona, passo a passo** — os passos principais, na ordem, em linguagem do dia a dia.',

@@ -13,6 +13,8 @@ export interface ItemNav {
   icone: NomeIcone;
   /** Other paths that belong to this section */
   tambem?: string[];
+  /** Highlighted tab (gold accent), for the section the app promotes */
+  destaque?: boolean;
 }
 
 function ativo(item: ItemNav, pathname: string): boolean {
@@ -45,7 +47,7 @@ export default function NavTabs({ itens }: { itens: ItemNav[] }) {
               aria-label={item.label}
               title={item.label}
               aria-current={ativo(item, pathname) ? 'page' : undefined}
-              className="nav-tab"
+              className={item.destaque ? 'nav-tab nav-tab-destaque' : 'nav-tab'}
             >
               <Icone nome={item.icone} tamanho={16} className="shrink-0" />
               <span>{item.curto}</span>

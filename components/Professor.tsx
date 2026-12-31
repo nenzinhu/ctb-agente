@@ -166,6 +166,39 @@ export default function Professor() {
         subtitulo="Tire dúvidas sobre CTB, infrações do MBFT e procedimentos dos POPs. O Professor Emérito consulta primeiro os manuais oficiais disponíveis no aplicativo."
       />
 
+      <section className="card card-pad border-2 border-ds-gold" aria-label="O que o Professor Emérito faz">
+        <h2 className="section-title">
+          <Icone nome="professor" tamanho={18} className="shrink-0" />
+          O que o Professor Emérito faz por você
+        </h2>
+        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ds-text">
+          <li>
+            <strong>Responde com a norma na mão:</strong> artigos do CTB, fichas do MBFT e POPs da PMSC, sempre com a
+            fonte numerada para conferir.
+          </li>
+          <li>
+            <strong>Explica em linguagem simples:</strong> depois da resposta técnica, a seção{' '}
+            <strong>“Professor Emérito explica”</strong> traduz o assunto com um exemplo prático do dia a dia.
+          </li>
+          <li>
+            <strong>Compara e simula:</strong> diferencia infrações parecidas do MBFT e analisa uma ocorrência,
+            perguntando o que falta antes de indicar o enquadramento.
+          </li>
+        </ul>
+        {turnos.length === 0 && (
+          <div className="mt-4">
+            <p className="label">Toque numa pergunta para começar</p>
+            <div className="flex flex-wrap gap-2">
+              {SUGESTOES.map((s) => (
+                <button key={s} type="button" className="chip" onClick={() => void perguntar(s)} disabled={carregando}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
       {turnos.length > 0 && (
         <ol className="space-y-5" aria-label="Conversa">
           {turnos.map((turno, i) => (
@@ -221,7 +254,7 @@ export default function Professor() {
         </ol>
       )}
 
-      <div ref={fimRef} className="card card-pad scroll-mt-32">
+      <div ref={fimRef} className="card card-pad scroll-mt-32 border-2 border-ds-gold">
         <fieldset className="mb-5">
           <legend className="label">Modo de consulta</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -309,18 +342,6 @@ export default function Professor() {
             )}
           </div>
 
-          {turnos.length === 0 && (
-            <div>
-              <p className="label">Experimente</p>
-              <div className="flex flex-wrap gap-2">
-                {SUGESTOES.map((s) => (
-                  <button key={s} type="button" className="chip" onClick={() => void perguntar(s)} disabled={carregando}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </form>
       </div>
     </div>

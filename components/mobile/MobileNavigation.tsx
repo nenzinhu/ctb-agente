@@ -6,21 +6,27 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Icone, { type NomeIcone } from '@/components/ui/Icone';
 import BottomSheet from './BottomSheet';
 
-const FERRAMENTAS: Array<{ href: string; label: string; descricao: string; icone: NomeIcone }> = [
+const FERRAMENTAS: Array<{ href: string; label: string; descricao: string; icone: NomeIcone; destaque?: boolean }> = [
+  { href: '/professor', label: 'Professor Emérito', descricao: 'Pergunte sobre CTB e trânsito: ele explica em linguagem simples, com exemplos', icone: 'professor', destaque: true },
   { href: '/pop', label: 'Consultar POPs', descricao: 'Procedimentos operacionais', icone: 'escudo' },
   { href: '/fatos-pmsc', label: 'Lista de Fatos PMSC', descricao: 'Naturezas e potencial ofensivo', icone: 'arquivo' },
   { href: '/pesos-dimensoes', label: 'Pesos e Dimensões', descricao: 'PBT, PBTC, CMT e excesso de peso', icone: 'balanca' },
   { href: '/estrangeiros', label: 'Condutores e Veículos Estrangeiros', descricao: 'Documentos, acordos e possíveis enquadramentos', icone: 'globo' },
-  { href: '/professor', label: 'Professor Emérito', descricao: 'Explique e compare situações', icone: 'professor' },
   { href: '/apostila', label: 'Apostila IA', descricao: 'Material para estudo', icone: 'livro' },
   { href: '/gerador-pdf', label: 'Ferramentas de PDF', descricao: 'Gerar ou comprimir documentos', icone: 'comprimir' },
 ];
 
-function SheetLink({ href, label, descricao, icone, onClick }: typeof FERRAMENTAS[number] & { onClick: () => void }) {
+function SheetLink({ href, label, descricao, icone, destaque, onClick }: typeof FERRAMENTAS[number] & { onClick: () => void }) {
   return (
-    <Link href={href} onClick={onClick} className="mobile-sheet-link">
+    <Link href={href} onClick={onClick} className={destaque ? 'mobile-sheet-link mobile-sheet-link-destaque' : 'mobile-sheet-link'}>
       <span className="mobile-sheet-link-icon"><Icone nome={icone} tamanho={21} /></span>
-      <span><strong>{label}</strong><small>{descricao}</small></span>
+      <span>
+        <strong>
+          {label}
+          {destaque && <span className="badge-brand ml-2 align-middle">Destaque</span>}
+        </strong>
+        <small>{descricao}</small>
+      </span>
       <Icone nome="chevron" tamanho={17} className="ml-auto -rotate-90" />
     </Link>
   );

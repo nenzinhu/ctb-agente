@@ -109,7 +109,7 @@ describe('ConsultaResult', () => {
     render(<ConsultaResult card={mockCard} />);
     expect(screen.getByRole('tablist', { name: /forma de apresentação/i })).toHaveClass('tabs-responsive');
     expect(screen.getByText('Técnico')).toBeInTheDocument();
-    expect(screen.getByText('Em Palavras Simples')).toBeInTheDocument();
+    expect(screen.getByText('Professor Emérito explica')).toBeInTheDocument();
   });
 
   it('lists the applicable norms with their source on the technical view', () => {

@@ -562,6 +562,24 @@ body::before {
     border-color: var(--ds-header-pill-border);
     box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
   }
+  /* Professor Emérito: promoted tab, gold accent in every theme */
+  .nav-tab-destaque {
+    color: var(--ds-on-accent);
+    background-color: var(--ds-accent);
+    border-color: var(--ds-gold);
+    font-weight: 700;
+  }
+  .nav-tab-destaque:hover {
+    color: var(--ds-on-accent);
+    background-color: var(--ds-accent);
+    filter: brightness(1.05);
+  }
+  .nav-tab-destaque[aria-current='page'] {
+    color: var(--ds-on-accent);
+    background-color: var(--ds-accent);
+    border-color: var(--ds-on-accent);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 22%);
+  }
 
   .mobile-nav {
     @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-ds-line bg-ds-surface shadow-overlay;
@@ -602,6 +620,18 @@ body::before {
   }
   .mobile-sheet-link-icon {
     @apply grid h-10 w-10 shrink-0 place-items-center rounded-control bg-ds-primary-soft text-ds-primary-strong;
+  }
+  /* Professor Emérito: promoted tool in the mobile sheet */
+  .mobile-sheet-link-destaque {
+    border-color: var(--ds-gold);
+    background-color: color-mix(in srgb, var(--ds-accent) 14%, var(--ds-surface));
+  }
+  .mobile-sheet-link-destaque .mobile-sheet-link-icon {
+    background-color: var(--ds-accent);
+    color: var(--ds-on-accent);
+  }
+  .mobile-sheet-link-destaque:hover {
+    border-color: var(--ds-gold);
   }
   .mobile-sheet-link strong,
   .mobile-sheet-link small {

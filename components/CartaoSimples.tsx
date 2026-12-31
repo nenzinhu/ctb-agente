@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { CartaoEstruturado } from '@/lib/response/response-types';
 import Icone from './ui/Icone';
 
@@ -12,8 +13,8 @@ export default function CartaoSimples({ card }: CartaoSimplesProps) {
     <article className="card card-pad">
       <div className="card-head">
         <h2 className="section-title">
-          <Icone nome="info" tamanho={18} className="shrink-0" />
-          Em palavras simples
+          <Icone nome="professor" tamanho={18} className="shrink-0" />
+          Professor Emérito explica
         </h2>
       </div>
 
@@ -31,6 +32,14 @@ export default function CartaoSimples({ card }: CartaoSimplesProps) {
             </p>
           </div>
         )}
+
+        <p className="border-t border-ds-line pt-3 text-sm text-ds-subtle">
+          Ficou alguma dúvida?{' '}
+          <Link href="/professor" className="font-semibold text-ds-ink underline">
+            Pergunte ao Professor Emérito
+          </Link>{' '}
+          — ele responde sobre CTB e trânsito a partir das fontes oficiais.
+        </p>
 
         {card.crime_transito && (
           <div className="alert-error">

@@ -188,7 +188,7 @@ export default function ConsultaResult({ card }: ConsultaResultProps) {
   const abas: { id: 'ficha' | 'tecnico' | 'simples'; label: string; curto: string }[] = [
     { id: 'ficha', label: 'Ficha de Fiscalização', curto: 'Ficha' },
     { id: 'tecnico', label: 'Técnico', curto: 'Técnico' },
-    { id: 'simples', label: 'Em Palavras Simples', curto: 'Simples' },
+    { id: 'simples', label: 'Professor Emérito explica', curto: 'Emérito' },
   ];
 
   return (
