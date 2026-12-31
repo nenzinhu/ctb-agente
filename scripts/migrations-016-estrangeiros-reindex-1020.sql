@@ -18,8 +18,19 @@
 --      e o vetor é gerado depois pelo backfill (painel admin → gerar vetores
 --      pendentes, ou scripts/reindexar-estrangeiros-1020.ts, que já insere
 --      com embedding Mistral). trechos_sem_vetor reflete isso.
---   4) Limpa cache_respostas: resposta antiga pode citar a Res. 933/2022
---      (mesma invalidação que indexarDocumento faz ao indexar).
+--   4) Invalida o cache de respostas: resposta antiga pode citar a
+--      Res. 933/2022. Usa public.bump_corpus_version() SOMENTE se ela
+--      existir — no banco real ela NÃO existe (a chamada direta
+--      derrubou a transação com erro 42883); sem a função, o cache é
+--      limpo apagando cache_respostas direto.
+--
+-- Estado real do banco (conferido em 2026-12-30): nenhum documento na
+-- coleção 'estrangeiros', nenhum documento da Res. 933/2022, e a
+-- Res. 1.020/2025 existe só na coleção 'ctb', sem trechos em
+-- documento_trechos. Nesse estado o passo 1 é no-op e quem faz o
+-- trabalho é o passo 2: cria o documento 'estrangeiros' da
+-- 1.020/2025 e insere os 9 trechos. O documento da coleção 'ctb'
+-- NÃO é tocado (a chave de dedupe é (colecao, hash_conteudo)).
 
 -- 1) Res. 933/2022: marca substituída e remove os trechos do índice
 UPDATE public.documentos
@@ -107,6 +118,24 @@ UPDATE public.documentos
 SET trechos = 9, trechos_sem_vetor = 9, caracteres = 3623, atualizado_em = now()
 WHERE colecao = 'estrangeiros' AND hash_conteudo = '78c7e658f9731ea9b6841164bd68b8e6fd19c065543dfbf384d320b197615993';
 
--- 4) Invalida o cache de respostas (mesma RPC que o app usa ao indexar:
--- lib/response/cache.ts → bump_corpus_version, migration 007)
-SELECT public.bump_corpus_version();
+-- 4) Invalida o cache de respostas. A RPC que o app usa ao indexar
+-- (lib/response/cache.ts → bump_corpus_version, migration 007) NÃO
+-- existe no banco real: chamá-la direto derruba a transação inteira
+-- com erro 42883 (function public.bump_corpus_version() does not
+-- exist). Por isso ela só é executada se existir (checagem em
+-- pg_proc); sem ela, o cache é limpo apagando cache_respostas,
+-- que tem o mesmo efeito prático.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.proname = 'bump_corpus_version'
+  ) THEN
+    PERFORM public.bump_corpus_version();
+  ELSIF to_regclass('public.cache_respostas') IS NOT NULL THEN
+    DELETE FROM public.cache_respostas;
+  END IF;
+END $$;
